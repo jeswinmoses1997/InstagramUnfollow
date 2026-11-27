@@ -1,0 +1,11 @@
+{
+  "name": "instagram-unfollow",
+  "version": "1.0.0",
+  "description": "Local app that unfollows Instagram accounts that do not follow you back",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "scripts": { "start": "node server.js", "test": "node --test" },
+  "dependencies": { "playwright-core": "^1.65.1" }
+}

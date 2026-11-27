@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Unfollow</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='8' fill='%236d3df5'/><path d='M4 8h8' stroke='white' stroke-width='2'/></svg>">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f5fb; --card: #fff; --text: #17162b; --muted: #66647e; --line: #e4e2f0;
+    --accent: #6d3df5; --accent2: #d6336c; --soft: #f0ecfe; --warn: #fff4e0; --warnline: #f1c77a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0f0e17; --card: #1a1926; --text: #f1f0fa; --muted: #a3a1ba; --line: #2e2c40;
+      --accent: #9b78ff; --accent2: #ff6b9d; --soft: #252040; --warn: #2d2414; --warnline: #6b5322; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 system-ui, -apple-system, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 18px; }
+  [hidden] { display: none !important; }
+  h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; margin: 8px 0; letter-spacing: -.02em; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  .brand { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin: 16px 0; box-shadow: 0 2px 10px #0000000a; }
+  .warn { background: var(--warn); border-color: var(--warnline); }
+  .num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; margin-right: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-weight: 700; font-size: 14px; }
+  ol.steps { list-style: none; padding: 0; margin: 0; }
+  ol.steps li { display: flex; align-items: flex-start; margin: 14px 0; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  button.primary { border: 0; color: #fff; background: linear-gradient(90deg, #6d3df5, #d6336c); }
+  button:disabled { opacity: .45; cursor: default; }
+  button.link { border: 0; background: none; color: var(--accent); padding: 0; }
+  button:focus-visible, input:focus-visible, #drop:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  header.row { justify-content: space-between; }
+  #drop { display: block; position: relative; text-align: center; padding: 26px 16px; border: 2px dashed var(--line); border-radius: 12px; cursor: pointer; }
+  #drop.over { border-color: var(--accent); background: var(--soft); }
+  #files { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .stat { background: var(--soft); border-radius: 12px; padding: 10px 14px; }
+  .stat b { display: block; font-size: 24px; }
+  #search { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  #list { max-height: 320px; overflow: auto; margin-top: 10px; }
+  #list label { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  #list input { width: 17px; height: 17px; accent-color: var(--accent); flex: none; }
+  .tag { margin-left: auto; font-size: 12px; padding: 1px 9px; border-radius: 99px; background: var(--soft); white-space: nowrap; }
+  progress { width: 100%; height: 10px; accent-color: var(--accent); margin-top: 14px; }
+  #message { padding: 12px 14px; border-radius: 10px; background: var(--soft); margin-top: 8px; overflow-wrap: anywhere; }
+  code { background: var(--soft); padding: 1px 6px; border-radius: 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+
+<section id="welcome" hidden>
+  <h1>Welcome to <span class="brand">Instagram Unfollow</span></h1>
+  <p class="muted">Find the accounts that don't follow you back, and unfollow them from your own computer. Your files never leave it.</p>
+
+  <div class="card">
+    <h2>How it works, step by step</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>Ask Instagram for your data.</b><br>Open <i>Accounts Center → Your information and permissions → Download your information</i> (names may differ slightly). Choose <b>Followers and following</b>, format <b>JSON</b>, date range <b>All time</b>.</div></li>
+      <li><span class="num">2</span><div><b>Download and unzip it.</b><br>Instagram tells you when it is ready. Open the folder <code>connections/followers_and_following</code>.</div></li>
+      <li><span class="num">3</span><div><b>Upload the JSON files here.</b><br>Select <code>following.json</code> and every <code>followers_1.json</code>, <code>followers_2.json</code>… together.</div></li>
+      <li><span class="num">4</span><div><b>Review the list.</b><br>Tick anyone you want to <b>keep</b> following.</div></li>
+      <li><span class="num">5</span><div><b>Press Start.</b><br>A Chrome window opens. Log in there yourself, with Instagram set to English. The app never asks for your password. Unfollowing then begins without another confirmation.</div></li>
+    </ol>
+  </div>
+
+  <div class="card warn">
+    <h2>Read this first</h2>
+    Automation is against Instagram's Terms of Use. Your account can be <b>blocked, restricted or banned</b>, and there is no daily limit in this app. Use it only on your own account, at your own risk. Not affiliated with Instagram.
+  </div>
+
+  <button class="primary" id="begin">I understand, get started →</button>
+</section>
+
+<section id="app" hidden>
+  <header class="row">
+    <h1><span class="brand">Instagram Unfollow</span></h1>
+    <button class="link" id="how">How it works</button>
+  </header>
+
+  <div class="card">
+    <h2><span class="num">1</span>Upload your Instagram files</h2>
+    <label id="drop">
+      <input type="file" id="files" accept=".json" multiple>
+      <b>Click to choose, or drop the JSON files here</b><br>
+      <span class="muted">following.json + all followers_*.json, selected together</span>
+    </label>
+  </div>
+
+  <div class="card" id="review" hidden>
+    <h2><span class="num">2</span>Review: tick who you want to keep</h2>
+    <div class="stats">
+      <div class="stat"><b id="sFollowing"></b>Following</div>
+      <div class="stat"><b id="sFollowers"></b>Followers</div>
+      <div class="stat"><b id="sNot"></b>Don't follow back</div>
+      <div class="stat"><b id="sKeep"></b>Kept</div>
+    </div>
+    <input type="search" id="search" placeholder="Search username" aria-label="Search username">
+    <div id="list"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span>Unfollow</h2>
+    <div class="row">
+      <button class="primary" id="start">Start unfollowing</button>
+      <button id="stop">Stop</button>
+      <button id="open">Log in only</button>
+      <span class="muted" id="login"></span>
+    </div>
+    <progress id="bar" value="0" max="1" aria-label="Progress"></progress>
+    <div class="muted" id="count"></div>
+    <div id="message" role="status">Loading…</div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let state = null;
+let listKey = '';
+let error = '';
+
+function show(welcome) {
+  $('welcome').hidden = !welcome;
+  $('app').hidden = welcome;
+  scrollTo(0, 0);
+}
+
+async function post(url, body) {
+  error = '';
+  try {
+    const r = await fetch(url, { method: 'POST', headers: { 'X-Local-App': '1' }, body: JSON.stringify(body ?? {}) });
+    if (!r.ok) error = (await r.json()).error;
+  } catch {
+    error = 'Could not reach the app.';
+  }
+  await refresh();
+}
+
+function drawList() {
+  const s = state;
+  $('list').replaceChildren(...(s.list?.notFollowingBack ?? []).map((u) => {
+    const label = document.createElement('label');
+    label.dataset.name = u.username;
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = u.id;
+    box.checked = s.keep.includes(u.id);
+    box.disabled = Boolean(s.done[u.id]);
+    box.onchange = () => post('/api/keep', { ids: [...document.querySelectorAll('#list input:checked')].map((b) => b.value) });
+    label.append(box, `@${u.username}`);
+    if (s.done[u.id]) {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = s.done[u.id].result;
+      label.append(tag);
+    }
+    return label;
+  }));
+  filter();
+}
+
+function filter() {
+  const q = $('search').value.trim().replace(/^@/, '').toLowerCase();
+  for (const row of $('list').children) row.hidden = !row.dataset.name.includes(q);
+}
+
+function render(s) {
+  state = s;
+  const users = s.list?.notFollowingBack ?? [];
+  const processed = users.filter((u) => s.done[u.id]).length;
+  const unfollowed = users.filter((u) => s.done[u.id]?.result === 'unfollowed').length;
+
+  $('message').textContent = error || s.message;
+  $('login').textContent = s.loggedIn ? '● Logged in' : '○ Not logged in';
+  $('review').hidden = !s.list;
+  if (s.list) {
+    $('sFollowing').textContent = s.list.followingCount;
+    $('sFollowers').textContent = s.list.followerCount;
+    $('sNot').textContent = users.length;
+    $('sKeep').textContent = users.filter((u) => s.keep.includes(u.id)).length;
+  }
+  $('bar').max = processed + s.remaining || 1;
+  $('bar').value = processed;
+  $('count').textContent = s.list ? `${unfollowed} unfollowed · ${s.remaining} left` : 'Upload your files to begin.';
+  $('files').disabled = Boolean(s.job);
+  $('start').disabled = Boolean(s.job) || !s.remaining;
+  $('stop').disabled = !s.job;
+
+  // Redraw only when something changed, so scrolling is not disturbed.
+  const key = `${s.list?.at}:${Object.keys(s.done).length}`;
+  if (key !== listKey) {
+    listKey = key;
+    drawList();
+  }
+}
+
+async function refresh() {
+  try {
+    render(await (await fetch('/api/status')).json());
+  } catch {
+    $('message').textContent = 'The app is not running. Start it with: npm start';
+  }
+}
+
+async function upload(fileList) {
+  if (!fileList.length || state?.job) return;
+  const files = await Promise.all([...fileList].map(async (f) => ({ name: f.name, text: await f.text() })));
+  $('files').value = '';
+  await post('/api/import', { files });
+}
+
+$('begin').onclick = () => { localStorage.setItem('seenWelcome', '1'); show(false); };
+$('how').onclick = () => show(true);
+$('files').onchange = () => upload($('files').files);
+$('drop').ondragover = (e) => { e.preventDefault(); $('drop').classList.add('over'); };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = (e) => { e.preventDefault(); $('drop').classList.remove('over'); upload(e.dataTransfer.files); };
+$('search').oninput = filter;
+$('open').onclick = () => post('/api/open');
+$('start').onclick = () => post('/api/start');
+$('stop').onclick = () => post('/api/stop');
+
+show(!localStorage.getItem('seenWelcome'));
+refresh();
+setInterval(refresh, 3000);
+</script>
+</body>
+</html>
